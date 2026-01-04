@@ -449,7 +449,8 @@ class XTransformerTrainer(pl.LightningModule):
 
         image_context = self.produce_image_context(img)
 
-        img_ids = [int(x.cpu().numpy()) for x in batch["image_id"]]
+        # img_ids = [int(x.cpu().numpy()) for x in batch["image_id"]]
+        img_ids = [int(x) for x in batch["image_id"]]
         gt_vert_list = batch["vertices"]
 
         gen_samples = self.generate(

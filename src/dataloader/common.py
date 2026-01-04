@@ -1,6 +1,7 @@
 import torch
 from torch.utils.data import Subset
 from src.dataloader.aicrowd import Aicrowd
+from src.dataloader.WHU_OHS import WHU_OHS
 import matplotlib.pyplot as plt
 import wandb
 import os
@@ -29,15 +30,15 @@ def dataset_loader(cfg, module_root_path=None, **kwargs):
         print(f"PERFORMING AUGMENTATIONS: Using RandAugs: {perform_rand_augs}")
 
         ds = Aicrowd(
-            json_path=os.path.join(module_root_path, train_path_to_json),
-            img_dir=os.path.join(module_root_path, train_path_to_images),
+            json_path= train_path_to_json,
+            img_dir= train_path_to_images,
             rand_augs=perform_rand_augs,
             **cfg.dataset.aicrowd,
         )
 
         valid_ds = Aicrowd(
-            json_path=os.path.join(module_root_path, valid_path_to_json),
-            img_dir=os.path.join(module_root_path, valid_path_to_images),
+            json_path= valid_path_to_json,  
+            img_dir= valid_path_to_images,
             rand_augs=False,
             **cfg.dataset.aicrowd,
         )
@@ -49,9 +50,41 @@ def dataset_loader(cfg, module_root_path=None, **kwargs):
 
         return ds, valid_ds, None
 
+    if cfg.dataset.get("WHU_OHS"):
+        train_path_to_images = cfg.dataset.WHU_OHS.train_image_path
+        train_path_to_json = cfg.dataset.WHU_OHS.train_annot_path
 
-def exists(obj):
-    return obj is not None
+        valid_path_to_images = cfg.dataset.WHU_OHS.valid_image_path
+        valid_path_to_json = cfg.dataset.WHU_OHS.valid_annot_path
+
+        test_path_to_images = cfg.dataset.WHU_OHS.test_image_path
+        test_path_to_json = cfg.dataset.WHU_OHS.test_annot_path
+
+        perform_rand_augs = cfg.dataset.WHU_OHS.get("enable_rand_augs", True)
+        print(f"PERFORMING AUGMENTATIONS: Using RandAugs: {perform_rand_augs}")
+        
+        ds = WHU_OHS(
+            json_path= train_path_to_json,
+            img_dir= train_path_to_images,
+            rand_augs=False,
+            **cfg.dataset.WHU_OHS,
+        )
+
+        valid_ds = WHU_OHS(
+            json_path= valid_path_to_json,  
+            img_dir= valid_path_to_images,
+            rand_augs=False,
+            **cfg.dataset.WHU_OHS,
+        )
+
+        test_ds = WHU_OHS(
+            json_path= test_path_to_json,  
+            img_dir= test_path_to_images,
+            rand_augs=False,
+            **cfg.dataset.WHU_OHS,
+        )
+
+        return ds, valid_ds, test_ds
 
 
 def plot_samples(dataset, output_resolution, num_samples=20, batched_loader=False):

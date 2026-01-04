@@ -32,7 +32,7 @@ class CustomSwinTransformerV2(SwinTransformerV2):
         type_of_pos_embedding="vanilla",
         softmax_output=True,
         upsampling_factor=None,
-        normalize_ims=True,
+        normalize_ims=False,
         output_hidden_dims=768,
         pyramidal_ft_maps=False,
         *cfg,

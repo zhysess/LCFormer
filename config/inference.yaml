@@ -3,7 +3,7 @@ defaults:
   - _self_  
   - dataset: aicrowd 
   - model: geoformer 
-  - override hydra/launcher: joblib
+  - override hydra/launcher: basic
   - override hydra/hydra_logging: disabled  
   - override hydra/job_logging: disabled  
 
@@ -16,18 +16,18 @@ hydra:
   #   n_jobs: 3 # override the number of jobs for joblib
 
 meta:
-  task: compute_metrics #['produce_inference_samples','compute_metrics']
+  task: produce_inference_samples #['produce_inference_samples','compute_metrics']
   appendix: aicrowd-SWIN 
   country: ''
   max_num_inf_samples:  
   num_visual_inference_samples: 0 
   run_group:  'inference'  
   batch_size: 12 
-  valid_batch_size: 8 
+  valid_batch_size: 1
   device: 'cuda'
   precision: 16-mixed 
   distributed_backend: 'auto' 
-  num_gpus: -1 
+  num_gpus: 1 
   num_workers: 16 
   job_type: 'inference'
   inf_type: 'nucleus' #['nucleus','greedy'] 
@@ -35,7 +35,7 @@ meta:
   wandb_mode: 'online'
   provided_save_path: ''
   use_untrained_config: false 
-  chkpt_local_path_name:  'a69251b0-aicrowd-transformer_xformer-swinv2-512-pyramid_True-spatial_False-num_layers_8-num_heads_24-alibi_heads_8-rope_True-mask_0.15-aicrowd-SWINv3' 
+  chkpt_local_path_name:  'geoformer'
   chkpt_use_latest: true
   chkpt_local_path: './ckpts/' 
   checkpoint_run_uri: ''

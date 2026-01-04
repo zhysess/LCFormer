@@ -34,7 +34,7 @@ from pytorch_lightning import seed_everything
 import torch
 
 
-@hydra.main(config_path="./config/", config_name="geoformer_meta.yaml")
+@hydra.main(config_path="./config/", config_name="HSI.yaml")
 def main(cfg: DictConfig) -> None:
     ########################################################
     ############## Logging initialization ##################
@@ -81,7 +81,7 @@ def main(cfg: DictConfig) -> None:
     root_path = get_original_cwd()
     os.environ["WANDB_DIR"] = "./wandb/"
 
-    ds, valid_ds, _ = common.dataset_loader(cfg, module_root_path=root_path)
+    ds, valid_ds, test_ds = common.dataset_loader(cfg, module_root_path=root_path)
 
     collate_fn = data_utils.collate_fn_multipolygon
 
@@ -208,7 +208,7 @@ def main(cfg: DictConfig) -> None:
         + str(cfg.meta.appendix)
     )
 
-    outckpt_dir = f"./ckpts/{run_name}"
+    outckpt_dir = os.path.join(get_original_cwd(), "ckpts", run_name)
     os.mkdir(outckpt_dir)
 
     # save config for future reference
@@ -221,17 +221,47 @@ def main(cfg: DictConfig) -> None:
             patience=cfg.meta.patience,
         )
 
+        # checkpoint_callback = ModelCheckpoint(
+        #     monitor="val_loss",
+        #     save_top_k=5,
+        #     save_last=True,
+        #     save_weights_only=False,
+        #     verbose=True,
+        #     mode="min",
+        #     every_n_epochs=1,
+        #     dirpath=outckpt_dir,
+        #     filename="{epoch}-{val_loss:.4f}",
+        # )
         checkpoint_callback = ModelCheckpoint(
-            monitor="val_loss",
-            save_top_k=5,
             save_last=True,
-            save_weights_only=False,
-            verbose=True,
-            mode="min",
-            every_n_epochs=1,
+            save_top_k=-1,
+            save_on_train_epoch_end=True,
+            every_n_epochs=20,
             dirpath=outckpt_dir,
-            filename="{epoch}-{val_loss:.4f}",
+            filename="{epoch}",
         )
+        from pytorch_lightning import Callback
+
+        class DebugCheckpointCallback(Callback):
+            def __init__(self, outdir, logger):
+                super().__init__()
+                self.outdir = outdir
+                self.logger = logger
+
+            def on_fit_start(self, trainer, pl_module):
+                if getattr(trainer, "is_global_zero", True):
+                    cb = getattr(trainer, "checkpoint_callback", None)
+                    self.logger.info(f"[FIT_START] trainer.is_global_zero = {trainer.is_global_zero}")
+                    self.logger.info(f"[FIT_START] trainer default_root_dir = {trainer.default_root_dir}")
+                    if cb is not None:
+                        self.logger.info(f"[FIT_START] checkpoint_callback dirpath = {getattr(cb, 'dirpath', None)}")
+                    self.logger.info(f"[FIT_START] outdir abs = {os.path.abspath(self.outdir)}")
+                    self.logger.info(f"[FIT_START] outdir files = {os.listdir(self.outdir)}")
+
+            def on_train_epoch_end(self, trainer, pl_module):
+                if getattr(trainer, "is_global_zero", True):
+                    self.logger.info(f"[EPOCH_END] epoch={trainer.current_epoch}")
+                    self.logger.info(f"[EPOCH_END] outdir files = {os.listdir(self.outdir)}")
 
         # Only initialize WandbLogger on rank 0
         if rank == 0:
@@ -255,26 +285,27 @@ def main(cfg: DictConfig) -> None:
             devices=cfg.meta.num_gpus,
             check_val_every_n_epoch=cfg.meta.check_val_n_epochs,
             strategy=cfg.meta.distributed_backend,
-            enable_checkpointing=checkpoint_callback,
+            enable_checkpointing=True,
             callbacks=[
-                early_stop_callback,
-                InferencePredictionsLoggerXFormer(
-                    val_batch=val_batch,
-                    train_batch=train_batch,
-                    greedy=cfg.meta.inf_type,
-                    external_embeddings=cfg.model.transformer_xformer.get(
-                        "custom_embeddings"
-                    ),
-                    multi_object_visuals=True,
-                    multi_object_embeddings=global_context,
-                    stop_token=3,
-                    max_seq_len=cfg.model.transformer_xformer.decoder.get(
-                        "max_seq_len", 100
-                    ),
-                    num_obj_embeds=cfg.model.transformer_xformer.get(
-                        "custom_embeddings_params"
-                    ).get("num_obj_embeds", 0),
-                ),
+                # early_stop_callback,
+                # DebugCheckpointCallback(outckpt_dir, logger),
+                # InferencePredictionsLoggerXFormer(
+                #     val_batch=val_batch,
+                #     train_batch=train_batch,
+                #     greedy=cfg.meta.inf_type,
+                #     external_embeddings=cfg.model.transformer_xformer.get(
+                #         "custom_embeddings"
+                #     ),
+                #     multi_object_visuals=True,
+                #     multi_object_embeddings=global_context,
+                #     stop_token=3,
+                #     max_seq_len=cfg.model.transformer_xformer.decoder.get(
+                #         "max_seq_len", 100
+                #     ),
+                #     num_obj_embeds=cfg.model.transformer_xformer.get(
+                #         "custom_embeddings_params"
+                #     ).get("num_obj_embeds", 0),
+                # ),
                 checkpoint_callback,
             ],
             logger=wandb_logger,
@@ -295,9 +326,9 @@ def main(cfg: DictConfig) -> None:
             cfg.model = model_config.model
             plyformer.greedy = cfg.meta.inf_type
 
-            trainer.fit(plyformer, ds, valid_ds)
+            trainer.fit(plyformer, ds)
         else:
-            trainer.fit(plyformer, ds, valid_ds)
+            trainer.fit(plyformer, ds)
 
         run_name = run_name
 

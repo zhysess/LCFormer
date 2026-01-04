@@ -1,0 +1,15 @@
+WHU_OHS:
+  resize_im_size: 224
+  random_shuffle: false
+  cycle_start_token: false
+  num_spc_tokens: 4
+  sort_polygons: true #Sorts the order of the polygons in the annotation file, clockwise according to the center of the image
+  enable_rand_augs: false
+  normalize_ims: false
+
+  train_image_path: '/home/admin01/zhy/HSI/WHU-OHS/tr/'
+  train_annot_path: '/home/admin01/zhy/HSI/WHU-OHS/tr/annotations_coco.json'
+  valid_image_path: '/home/admin01/zhy/HSI/WHU-OHS/val/'
+  valid_annot_path: '/home/admin01/zhy/HSI/WHU-OHS/val/annotations_coco.json'
+  test_image_path: '/home/admin01/zhy/HSI/WHU-OHS/ts/'
+  test_annot_path: '/home/admin01/zhy/HSI/WHU-OHS/ts/annotations_small_coco.json'

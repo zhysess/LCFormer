@@ -217,8 +217,19 @@ def collate_fn_multipolygon(
 
     # Flatten and add special tokens to vertices
     def get_flat_seqs(batch):
+        """
+        Flatten the vertices of each polygon in the batch and add special tokens.
 
-        closed_regions = batch["vtx_list"]
+        Args:
+            batch (dict): A dictionary containing the vertices of polygons.
+
+        Returns:
+            tuple: A tuple containing two numpy arrays:
+                - vertices_flat (np.ndarray): Flattened vertices with special tokens added.
+                - [sos, ..., eos, ..., eos]
+                - seq_label (np.ndarray): Labels for each polygon in the image.
+        """
+        closed_regions = batch["vtx_list"]   # 一个image的polygons
         flat_seq = []
         seq_label = []
         for labels, r in enumerate(closed_regions):
@@ -249,7 +260,7 @@ def collate_fn_multipolygon(
         ],
         batch_first=False,
         padding_value=pad_token,
-    )
+    )  # (L_max, B)
 
     if cycle_start_token:
         for b in batch:
@@ -263,10 +274,6 @@ def collate_fn_multipolygon(
         bdict["vertices_flat"] = fix_seq_length(bdict["vertices_flat"], max_seq_len, pad_token)
 
 
-    if random_shuffle:
-        for b in batch:
-            random.shuffle(b["vertices_flat"])
-
     bdict["vert_obj_embeds"] = torch.nn.utils.rnn.pad_sequence(
         [
             torch.cat(
@@ -279,13 +286,11 @@ def collate_fn_multipolygon(
         ],
         batch_first=False,
         padding_value=pad_token,
-    )
+    )  # label序列
     
     if max_seq_len is not None:
         bdict["vert_obj_embeds"] = fix_seq_length(bdict["vert_obj_embeds"], max_seq_len, pad_token)
 
-    if random_shuffle:
-        bdict["vert_obj_embds"] = []  # TODO: doesn't work with_shuffle
 
     if "masks" in batch[0].keys():
         bdict["masks"] = [im["masks"] for im in batch]
@@ -299,6 +304,7 @@ def collate_fn_multipolygon(
 
     bdict["vtx_list"] = [b["vtx_list"] for b in batch]
     bdict["vertices"] = bdict["vtx_list"]
+    bdict["image_id"] = [b["img_id"] for b in batch]
 
     return bdict
 

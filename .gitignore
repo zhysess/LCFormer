@@ -1,0 +1,22 @@
+# ---- data & outputs ----
+data/
+datasets/
+checkpoints/
+ckpts/
+logs/
+wandb/
+
+# ---- python ----
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- environment ----
+.env
+.venv/
+conda/
+*.log
+
+# ---- system ----
+.DS_Store
+Thumbs.db

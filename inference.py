@@ -21,7 +21,7 @@ from pytorch_lightning.loggers import WandbLogger
 from pytorch_lightning import seed_everything
 
 
-@hydra.main(config_path="./config/", config_name="inference.yaml")
+@hydra.main(config_path="./config/", config_name="HSI_inference.yaml")
 def main(cfg: DictConfig) -> None:
 
     ########################################################
