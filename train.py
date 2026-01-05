@@ -34,7 +34,7 @@ from pytorch_lightning import seed_everything
 import torch
 
 
-@hydra.main(config_path="./config/", config_name="HSI.yaml")
+@hydra.main(config_path="./config/", config_name="LRSAMap.yaml")
 def main(cfg: DictConfig) -> None:
     ########################################################
     ############## Logging initialization ##################
@@ -59,7 +59,7 @@ def main(cfg: DictConfig) -> None:
     ########### Configuration initialization ###############
     ########################################################
 
-    print(OmegaConf.to_yaml(cfg))
+    # print(OmegaConf.to_yaml(cfg))
     wconf = OmegaConf.to_container(cfg, resolve=[True | False])
 
     os.environ["WANDB_START_METHOD"] = "thread"

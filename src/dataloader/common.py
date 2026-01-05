@@ -2,6 +2,7 @@ import torch
 from torch.utils.data import Subset
 from src.dataloader.aicrowd import Aicrowd
 from src.dataloader.WHU_OHS import WHU_OHS
+from src.dataloader.LRSAMap import LRSAMap
 import matplotlib.pyplot as plt
 import wandb
 import os
@@ -82,6 +83,42 @@ def dataset_loader(cfg, module_root_path=None, **kwargs):
             img_dir= test_path_to_images,
             rand_augs=False,
             **cfg.dataset.WHU_OHS,
+        )
+
+        return ds, valid_ds, test_ds
+
+    if cfg.dataset.get("LRSAMap"):
+        train_path_to_images = cfg.dataset.LRSAMap.train_image_path
+        train_path_to_json = cfg.dataset.LRSAMap.train_annot_path
+
+        valid_path_to_images = cfg.dataset.LRSAMap.valid_image_path
+        valid_path_to_json = cfg.dataset.LRSAMap.valid_annot_path
+
+        test_path_to_images = cfg.dataset.LRSAMap.test_image_path
+        test_path_to_json = cfg.dataset.LRSAMap.test_annot_path
+
+        perform_rand_augs = cfg.dataset.LRSAMap.get("enable_rand_augs", True)
+        print(f"PERFORMING AUGMENTATIONS: Using RandAugs: {perform_rand_augs}")
+        
+        ds = LRSAMap(
+            geojson_dir= train_path_to_json,
+            img_dir= train_path_to_images,
+            rand_augs=False,
+            **cfg.dataset.LRSAMap,
+        )
+
+        valid_ds = LRSAMap(
+            geojson_dir= valid_path_to_json,  
+            img_dir= valid_path_to_images,
+            rand_augs=False,
+            **cfg.dataset.LRSAMap,
+        )
+
+        test_ds = LRSAMap(
+            geojson_dir= test_path_to_json,  
+            img_dir= test_path_to_images,
+            rand_augs=False,
+            **cfg.dataset.LRSAMap,
         )
 
         return ds, valid_ds, test_ds

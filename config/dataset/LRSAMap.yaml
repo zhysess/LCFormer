@@ -1,0 +1,15 @@
+LRSAMap:
+  resize_im_size: 224
+  random_shuffle: false
+  cycle_start_token: false
+  num_spc_tokens: 4
+  sort_polygons: true #Sorts the order of the polygons in the annotation file, clockwise according to the center of the image
+  enable_rand_augs: false
+  normalize_ims: false
+
+  train_image_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/train_split/out_images/'
+  train_annot_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/train_split/out_geojson/'
+  valid_image_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/val_split/out_images/'
+  valid_annot_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/val_split/out_geojson/'
+  test_image_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/test_split/out_images/'
+  test_annot_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/test_split/out_geojson/'
