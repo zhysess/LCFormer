@@ -1,40 +1,58 @@
 absl-py==2.0.0
+addict==2.4.0
 affine==2.4.0
 aiohttp==3.8.6
 aiosignal==1.3.1
 albumentations==1.3.1
+aliyun-python-sdk-core==2.16.0
+aliyun-python-sdk-kms==2.16.5
 antlr4-python3-runtime==4.9.3
 appdirs==1.4.4
 asttokens==2.4.1
 async-timeout==4.0.3
 attrs==23.1.0
 backcall==0.2.0
+bitarray==3.8.0
 blessed==1.20.0
+blinker @ file:///croot/blinker_1696539051175/work
+Bottleneck @ file:///croot/bottleneck_1707864210935/work
+Brotli @ file:///croot/brotli-split_1736182456865/work
 cachetools==5.3.2
 certifi==2023.7.22
+cffi==2.0.0
 charset-normalizer==3.3.2
 clearml==1.13.1
-click-plugins==1.1.1
 click==8.1.7
+click-plugins==1.1.1
 cligj==0.7.2
+colorama @ file:///home/conda/feedstock_root/build_artifacts/colorama_1666700638685/work
+comm @ file:///croot/comm_1709322850197/work
 contourpy==1.1.1
+crcmod==1.7
+cryptography @ file:///croot/cryptography_1714660666131/work
 cycler==0.12.1
+Cython==3.2.0
+debugpy @ file:///croot/debugpy_1690905042057/work
 decorator==5.1.1
 deformable-attention==0.0.18
 descartes==1.1.0
+dgl==2.3.0+cu118
 dill==0.3.7
 docker-pycreds==0.4.0
 einops==0.7.0
 executing==2.0.1
-filelock==3.13.1
+filelock==3.14.0
 fonttools==4.44.0
 frozenlist==1.4.0
 fsspec==2023.10.0
 furl==2.1.3
+GDAL @ file:///croot/gdal-split_1722933441946/work/build/swig/python
+geopandas==1.1.1
 gitdb==4.0.11
-gitpython==3.1.40
-google-auth-oauthlib==1.0.0
+GitPython==3.1.40
+gmpy2 @ file:///tmp/build/80754af9/gmpy2_1645455533097/work
 google-auth==2.23.4
+google-auth-oauthlib==1.0.0
 gpustat==1.1.1
 grpcio==1.59.2
 huggingface-hub==0.18.0
@@ -44,27 +62,45 @@ idna==3.4
 imageio==2.32.0
 importlib-metadata==6.8.0
 importlib-resources==6.1.1
+ipykernel @ file:///home/conda/feedstock_root/build_artifacts/ipykernel_1691424382338/work
 ipython==8.12.3
 jedi==0.19.1
-jinja2==3.1.2
+Jinja2==3.1.2
+jmespath==0.10.0
 joblib==1.3.2
 jsmin==3.0.1
-jsonschema-specifications==2023.7.1
 jsonschema==4.19.2
+jsonschema-specifications==2023.7.1
+jupyter_client @ file:///croot/jupyter_client_1699455897726/work
+jupyter_core @ file:///croot/jupyter_core_1718818295206/work
 kiwisolver==1.4.5
 kornia==0.7.0
-lazy-loader==0.3
+lazy_loader==0.3
 lightning-utilities==0.9.0
-markdown==3.5.1
-markupsafe==2.1.3
-matplotlib-inline==0.1.6
+lxml==6.0.2
+Markdown==3.5.1
+markdown-it-py==4.0.0
+MarkupSafe==2.1.3
 matplotlib==3.7.3
+matplotlib-inline==0.1.6
+mdurl==0.1.2
+mkl-fft @ file:///croot/mkl_fft_1695058164594/work
+mkl-random @ file:///croot/mkl_random_1695059800811/work
+mkl-service==2.4.0
+mmcls==0.25.0
+mmcv-full==1.7.2
+mmdet==3.3.0
+mmsegmentation==1.2.2
+model-index==0.1.11
 mpmath==1.3.0
 multidict==6.0.4
 multiprocess==0.70.15
 munch==4.0.0
+natsort==8.4.0
+nest-asyncio @ file:///croot/nest-asyncio_1708532673751/work
 networkx==3.1
-numpy==1.24.4
+numexpr @ file:///croot/numexpr_1683221822650/work
+numpy==1.26.4
 nvidia-cublas-cu12==12.1.3.1
 nvidia-cuda-cupti-cu12==12.1.105
 nvidia-cuda-nvrtc-cu12==12.1.105
@@ -80,73 +116,102 @@ nvidia-nvjitlink-cu12==12.3.52
 nvidia-nvtx-cu12==12.1.105
 oauthlib==3.2.2
 omegaconf==2.3.0
+opencv-python==4.12.0.88
 opencv-python-headless==4.8.1.78
+opendatalab==0.0.10
+openmim==0.3.9
+openxlab==0.1.3
+ordered-set==4.1.0
 orderedmultidict==1.0.1
-packaging==23.2
+oss2==2.17.0
+packaging==24.2
 pandas==2.0.3
 parso==0.8.3
 pathlib2==2.3.7.post1
 pathtools==0.1.2
-pexpect==4.8.0
+pexpect @ file:///tmp/build/80754af9/pexpect_1605563209008/work
 pickleshare==0.7.5
-pillow==10.0.1
-pip==23.3.2
-pkgutil-resolve-name==1.3.10
+Pillow==10.0.1
+pkgutil_resolve_name==1.3.10
+platformdirs==4.5.0
+ply==3.11
+pooch @ file:///croot/pooch_1695850093751/work
+portalocker==3.2.0
+prettytable==3.17.0
 prompt-toolkit==3.0.40
 protobuf==4.25.0
 psutil==5.9.6
-ptyprocess==0.7.0
+ptyprocess @ file:///tmp/build/80754af9/ptyprocess_1609355006118/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl
 pure-eval==0.2.2
-pyasn1-modules==0.3.0
 pyasn1==0.5.0
+pyasn1-modules==0.3.0
 pycocotools==2.0.7
-pygments==2.16.1
-pyjwt==2.4.0
+pycparser==2.23
+pycryptodome==3.23.0
+Pygments==2.16.1
+PyJWT==2.4.0
+pyogrio==0.12.1
+pyOpenSSL @ file:///croot/pyopenssl_1708380408460/work
 pyparsing==3.1.1
+pyproj==3.7.1
+PyQt5==5.15.10
+PyQt5_sip @ file:///croot/pyqt-split_1736540531116/work/pyqt_sip
+PySocks @ file:///home/task_176175228103966/conda-bld/pysocks_1761753009555/work
 python-dateutil==2.8.2
 pytorch-lightning==2.1.3
 pytz==2023.3.post1
-pywavelets==1.4.1
-pyyaml==6.0.1
+PyWavelets==1.4.1
+PyYAML==6.0.1
+pyzmq @ file:///croot/pyzmq_1705605076900/work
 qudida==0.0.4
 rasterio==1.3.9
 referencing==0.30.2
+regex==2025.11.3
+requests==2.28.2
 requests-oauthlib==1.3.1
-requests==2.31.0
+rich==13.4.2
 rpds-py==0.12.0
 rsa==4.9
+sacrebleu==2.5.1
 safetensors==0.4.0
 scikit-image==0.21.0
 scikit-learn==1.3.2
 scipy==1.10.1
+seaborn @ file:///croot/seaborn_1673479180098/work
 sentry-sdk==1.34.0
 setproctitle==1.3.3
-setuptools==67.7.2
 shapely==2.0.2
-six==1.16.0
+sip @ file:///croot/sip_1736541134699/work
+six @ file:///tmp/build/80754af9/six_1644875935023/work
 smmap==5.0.1
 snuggs==1.4.7
 stack-data==0.6.3
 sympy==1.12
-tensorboard-data-server==0.7.2
+tabulate==0.9.0
 tensorboard==2.14.0
+tensorboard-data-server==0.7.2
+tensorboard-plugin-wit @ file:///home/builder/tkoch/workspace/tensorflow/tensorboard-plugin-wit_1658918494740/work/tensorboard_plugin_wit-1.8.1-py3-none-any.whl
+terminaltables==3.1.10
 threadpoolctl==3.2.0
 tifffile==2023.7.10
 timm==0.9.10
+tomli==2.3.0
 torch==2.1.0
 torchaudio==2.1.0
 torchmetrics==1.2.0
 torchvision==0.16.0
-tqdm==4.66.1
+tornado @ file:///croot/tornado_1718740109488/work
+tqdm==4.65.2
 traitlets==5.13.0
 triton==2.1.0
-typing-extensions==4.8.0
+typing_extensions==4.8.0
 tzdata==2023.3
+unicodedata2 @ file:///croot/unicodedata2_1736541023050/work
 urllib3==1.26.18
 wandb==0.16.2
 wcwidth==0.2.9
-werkzeug==3.0.1
-wheel==0.40.0
+Werkzeug==3.0.1
 x-transformers==1.24.5
+yapf==0.43.0
 yarl==1.9.2
 zipp==3.17.0

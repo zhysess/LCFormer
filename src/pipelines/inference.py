@@ -3,7 +3,7 @@ import torch
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import cv2
+# import cv2
 import os
 from torchmetrics.detection import MeanAveragePrecision
 import datetime
@@ -216,7 +216,7 @@ def compute_map(out_array, image_size=224, compute_by_object=True, device="cpu")
 def poly_to_mask(vertices, image_size):
 
     img = np.zeros((image_size, image_size), np.uint8)
-    cv2.fillPoly(img, [vertices.astype(np.int32)], 1)
+    # cv2.fillPoly(img, [vertices.astype(np.int32)], 1)
     # convert image to binary mask
     mask = np.clip(img, 0, 1).astype(np.uint8)
     return mask

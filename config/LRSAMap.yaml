@@ -25,13 +25,13 @@ meta:
   subset_training: False #Use only a random 1000 of observations
   num_examples_in_subset: 
   run_group:  # 
-  num_epochs: 300
+  num_epochs: 500
   patience: 3 
   precision: 32
   warmup_steps: 1000
   learning_rate: 3e-4 
   grad_clipping_val: 5.0
-  batch_size: 4
+  batch_size: 16
   valid_batch_size: 6
   check_val_n_epochs: 2 
   device: 'cuda'
@@ -44,7 +44,7 @@ meta:
   loss: 'nll' 
   inf_type: 'greedy' #['nucleus','greedy'] 
   seed: 42
-  wandb_mode: 'online'
+  wandb_mode: 'offline'
   restore_from_checkpoint: false
   run_string_added: ''
   chkpt_local_path_name: 'run1'

@@ -7,9 +7,9 @@ LRSAMap:
   enable_rand_augs: false
   normalize_ims: false
 
-  train_image_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/train_split/out_images/'
-  train_annot_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/train_split/out_geojson/'
-  valid_image_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/val_split/out_images/'
-  valid_annot_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/val_split/out_geojson/'
-  test_image_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/test_split/out_images/'
-  test_annot_path: '/home/admin01/zhy/VectorDataset/IRSAMap_V2/test_split/out_geojson/'
+  train_image_path: '/home/zhanghaoyuan/datasets/IRSAMap_V2/train_split/out_images/'
+  train_annot_path: '/home/zhanghaoyuan/datasets/IRSAMap_V2/train_split/out_geojson/'
+  valid_image_path: '/home/zhanghaoyuan/datasets/IRSAMap_V2/val_split/out_images/'
+  valid_annot_path: '/home/zhanghaoyuan/datasets/IRSAMap_V2/val_split/out_geojson/'
+  test_image_path: '/home/zhanghaoyuan/datasets/IRSAMap_V2/test_split/out_images/'
+  test_annot_path: '/home/zhanghaoyuan/datasets/IRSAMap_V2/test_split/out_geojson/'
